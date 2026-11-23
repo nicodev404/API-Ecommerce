@@ -302,3 +302,8 @@ C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Asp.Versioning.Abstract
 C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Asp.Versioning.Http.dll
 C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Asp.Versioning.Mvc.dll
 C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Asp.Versioning.Mvc.ApiExplorer.dll
+C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Microsoft.Extensions.Identity.Core.dll
+C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Microsoft.Extensions.Identity.Stores.dll
