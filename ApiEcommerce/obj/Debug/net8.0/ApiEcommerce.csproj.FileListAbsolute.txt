@@ -307,3 +307,4 @@ C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Microsoft.AspNetCore.Cr
 C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Microsoft.Extensions.Identity.Core.dll
 C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\Microsoft.Extensions.Identity.Stores.dll
+C:\Proyectos\Api-Ecommerce\ApiEcommerce\bin\Debug\net8.0\ApiEcommerce.staticwebassets.runtime.json
