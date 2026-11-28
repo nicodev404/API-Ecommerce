@@ -2,7 +2,7 @@ using ApiEcommerce.Constants;
 using ApiEcommerce.Models.Dtos;
 using ApiEcommerce.Repository.IRepository;
 using Asp.Versioning;
-using AutoMapper;
+using Mapster;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Http;
@@ -18,11 +18,11 @@ namespace ApiEcommerce.Controllers.V2
     public class CategoriesController : ControllerBase
     {
         private readonly ICategoryRepository _categoryRepository;
-        private readonly IMapper _mapper;
-        public CategoriesController(ICategoryRepository categoryRepository, IMapper mapper)
+        private readonly TypeAdapterConfig _mapsterConfig;
+        public CategoriesController(ICategoryRepository categoryRepository, TypeAdapterConfig mapsterConfig)
         {
             _categoryRepository = categoryRepository;
-            _mapper = mapper;
+            _mapsterConfig = mapsterConfig;
         }
 
         [AllowAnonymous]
@@ -38,7 +38,7 @@ namespace ApiEcommerce.Controllers.V2
 
             foreach(var category in categories)
             {
-                categoriesDto.Add(_mapper.Map<CategoryDto>(category));
+                categoriesDto.Add(category.Adapt<CategoryDto>(_mapsterConfig));
             }
             return Ok(categoriesDto);
         }
@@ -61,7 +61,7 @@ namespace ApiEcommerce.Controllers.V2
             {
                 return NotFound($"La categoria con el id {id} no existe.");
             }
-            var categoryDto = _mapper.Map<CategoryDto>(category);
+            var categoryDto = category.Adapt<CategoryDto>(_mapsterConfig);
             return Ok(categoryDto);
         }
 
@@ -83,7 +83,7 @@ namespace ApiEcommerce.Controllers.V2
                 ModelState.AddModelError("CustomError", "La categoría ya existe");
                 return BadRequest(ModelState);
             }
-            var category = _mapper.Map<Category>(createCategoryDto);
+            var category = createCategoryDto.Adapt<Category>(_mapsterConfig);
             if (!_categoryRepository.CreateCategory(category))
             {
                 ModelState.AddModelError("CustomError", $"Algo salió mal al guardar el registro {category.Name}");
@@ -114,7 +114,7 @@ namespace ApiEcommerce.Controllers.V2
                 ModelState.AddModelError("CustomError", "La categoría ya esxiste");
                 return BadRequest(ModelState);
             }
-            var category = _mapper.Map<Category>(updateCategoryDto);
+            var category = updateCategoryDto.Adapt<Category>(_mapsterConfig);
             category.Id = id;
             if (!_categoryRepository.UpdateCategory(category))
             {

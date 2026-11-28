@@ -1,8 +1,10 @@
 using ApiEcommerce.Models;
 using ApiEcommerce.Models.Dtos;
+using ApiEcommerce.Models.Dtos.Responses;
 using ApiEcommerce.Repository.IRepository;
 using Asp.Versioning;
-using AutoMapper;
+using Azure;
+using Mapster;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -18,12 +20,12 @@ namespace ApiEcommerce.Controllers
     {
         private readonly IProductRepository _productRepository;
         private readonly ICategoryRepository _categoryRepository;
-        private readonly IMapper _mapper;
-        public ProductsController(IProductRepository productRepository, ICategoryRepository categoryRepository, IMapper mapper)
+        private readonly TypeAdapterConfig _mapsterConfig;
+        public ProductsController(IProductRepository productRepository, ICategoryRepository categoryRepository, TypeAdapterConfig mapsterConfig)
         {
             _productRepository = productRepository;
             _categoryRepository = categoryRepository;
-            _mapper = mapper;
+            _mapsterConfig = mapsterConfig;
         }
 
         [AllowAnonymous]
@@ -34,7 +36,7 @@ namespace ApiEcommerce.Controllers
         public IActionResult GetProducts()
         {
             var products = _productRepository.GetProducts();
-            var productsDto = _mapper.Map<List<ProductDto>>(products);  
+            var productsDto = products.Adapt<List<ProductDto>>(_mapsterConfig);
             return Ok(productsDto);
         }
 
@@ -52,8 +54,39 @@ namespace ApiEcommerce.Controllers
             {
                 return NotFound($"El producto con el id {productId} no existe.");
             }
-            var productDto = _mapper.Map<ProductDto>(product);
+            var productDto = product.Adapt<ProductDto>(_mapsterConfig);
             return Ok(productDto);
+        }
+
+        [AllowAnonymous]
+        [HttpGet("Paged", Name = "GetProductInPage")]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+
+        public IActionResult GetProductsInPage([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 5)
+        {
+            if (pageNumber < 1 || pageSize < 1)
+            {
+                return BadRequest("Los parámetros de paginación no son válidos");
+            }
+            var totalProducts = _productRepository.GetTotalProducts();
+            var totalPages = (int)Math.Ceiling((double)totalProducts / pageSize);
+            if (pageNumber > totalPages)
+            {
+                return NotFound("No hay mas páginas disponibles");
+            }
+            var products = _productRepository.GetProductsInPages(pageNumber, pageSize);
+            var productDto = products.Adapt<List<ProductDto>>(_mapsterConfig);
+            var paginationResponse = new PaginationResponse<ProductDto>
+            {
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                TotalPages = totalPages,
+                Items = productDto
+            };
+            return Ok(paginationResponse);
         }
 
         [HttpPost]
@@ -79,7 +112,7 @@ namespace ApiEcommerce.Controllers
                 ModelState.AddModelError("CustomError", $"La categoría con el id {createProductDto.CategoryId} no existe");
                 return BadRequest(ModelState);
             }
-            var product = _mapper.Map<Product>(createProductDto);
+            var product = createProductDto.Adapt<Product>(_mapsterConfig);
             //Agregando imágen
             if (createProductDto.Image != null)
             {
@@ -95,7 +128,7 @@ namespace ApiEcommerce.Controllers
                 return StatusCode(500, ModelState);
             }
             var createdProduct = _productRepository.GetProduct(product.ProductId);
-            var productDto = _mapper.Map<ProductDto>(createdProduct);
+            var productDto = createdProduct.Adapt<ProductDto>(_mapsterConfig);
             return CreatedAtRoute("GetProduct", new {productId = product.ProductId}, productDto);
         }
 
@@ -112,7 +145,7 @@ namespace ApiEcommerce.Controllers
             {
                 return NotFound($"Los productos con la categoría {categoryId} no existen.");
             }
-            var productsDto = _mapper.Map<List<ProductDto>>(products);
+            var productsDto = products.Adapt<List<ProductDto>>(_mapsterConfig);
             return Ok(productsDto);
         }
 
@@ -129,7 +162,7 @@ namespace ApiEcommerce.Controllers
             {
                 return NotFound($"Los productos con el nombre o descrpción '{searchTerm}' no existen.");
             }
-            var productsDto = _mapper.Map<List<ProductDto>>(products);
+            var productsDto = products.Adapt<List<ProductDto>>(_mapsterConfig);
             return Ok(productsDto);
         }
 
@@ -182,7 +215,7 @@ namespace ApiEcommerce.Controllers
                 ModelState.AddModelError("CustomError", $"La categoría con el id {updateProductDto.CategoryId} no existe");
                 return BadRequest(ModelState);
             }
-            var product = _mapper.Map<Product>(updateProductDto);
+            var product = updateProductDto.Adapt<Product>(_mapsterConfig);
             product.ProductId = productId;
             //Agregando imágen
             if (updateProductDto.Image != null)
