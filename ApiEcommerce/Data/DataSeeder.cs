@@ -6,7 +6,7 @@ namespace ApiEcommerce.Data;
 
 public static class DataSeeder
 {
-    public static void SeedData(ApplicationDbContext appContext)
+    public static void SeedData(ApplicationDbContext appContext, IConfiguration configuration)
     {
         // Seeding de Roles
     if (!appContext.Roles.Any())
@@ -41,8 +41,11 @@ public static class DataSeeder
         EmailConfirmed = true,
         Name = "Administrador"
       };
-      adminUser.PasswordHash = hasher.HashPassword(adminUser, "Admin123!");
-
+      adminUser.PasswordHash = hasher.HashPassword(
+          adminUser,
+          configuration["SeedUsers:AdminPassword"]
+              ?? throw new InvalidOperationException("Admin password not configured")
+      );
       var regularUser = new ApplicationUser
       {
         Id = "user-001",
@@ -53,7 +56,11 @@ public static class DataSeeder
         EmailConfirmed = true,
         Name = "Usuario Regular"
       };
-      regularUser.PasswordHash = hasher.HashPassword(regularUser, "User123!");
+      regularUser.PasswordHash = hasher.HashPassword(
+          regularUser,
+          configuration["SeedUsers:UserPassword"]
+              ?? throw new InvalidOperationException("User password not configured")
+      );
 
       appContext.ApplicationUsers.AddRange(adminUser, regularUser);
     }

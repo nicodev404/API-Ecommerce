@@ -133,7 +133,7 @@ public class UserRepository : IUserRepository
         var result = await _userManager.CreateAsync(user, createUserDto.Password);
         if (result.Succeeded)
         {
-            var userRole = createUserDto.Role ?? "User";
+            var userRole = "User";
             var roleExists = await _roleManager.RoleExistsAsync(userRole);
             if (!roleExists)
             {

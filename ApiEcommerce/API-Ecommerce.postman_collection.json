@@ -3,7 +3,7 @@
     "_postman_id": "a685a07e-0c3b-4cc4-b7f7-834084496f82",
     "name": "API-Ecommerce",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "57224506"
+    "description": "Colección de pruebas para API E-commerce (.NET 10).\n\nConfiguración: baseUrl sin barra final; completar username y password localmente en Postman o en un entorno privado. Ejecutar Acceso de usuario para obtener un JWT; se guarda en la variable local de colección token si el login responde correctamente. No compartir ni exportar valores de credenciales o tokens.\n\nCompletar categoryId, productId y userId con identificadores existentes de prueba; las operaciones de modificación y borrado requieren targetCategoryId o targetProductId explícitos. Comprar producto modifica el stock: usar datos de prueba. Las operaciones protegidas requieren los permisos correspondientes. Las rutas se han versionado a /api/v1/; contrastar con Swagger de la instancia desplegada."
   },
   "item": [
     {
@@ -15,14 +15,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:5202/api/Categories",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Categories",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Categories"
               ]
             }
@@ -31,32 +30,19 @@
         },
         {
           "name": "Obtener una categoría",
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          },
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "http://localhost:5202/api/Categories/1",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Categories/{{categoryId}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Categories",
-                "1"
+                "{{categoryId}}"
               ]
             }
           },
@@ -70,16 +56,22 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_0uw0}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
             },
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\":\"Tecnología\"\r\n}",
+              "raw": "{\n  \"name\": \"Tecnología\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -87,14 +79,13 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5202/api/Categories",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Categories",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Categories"
               ]
             }
@@ -109,35 +100,26 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_0xrh}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
             },
             "method": "DELETE",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "http://localhost:5202/api/Categories/15",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Categories/{{targetCategoryId}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Categories",
-                "15"
+                "{{targetCategoryId}}"
               ]
-            }
+            },
+            "description": "Operación que modifica datos. Ejecutar únicamente sobre registros de prueba y con los permisos requeridos."
           },
           "response": []
         },
@@ -145,10 +127,16 @@
           "name": "Actualizar una categoría",
           "request": {
             "method": "PATCH",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\":\"Tecnología\"\r\n}",
+              "raw": "{\n  \"name\": \"Tecnología\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -156,18 +144,28 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5202/api/Categories/15",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Categories/{{targetCategoryId}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Categories",
-                "15"
+                "{{targetCategoryId}}"
               ]
-            }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Operación que modifica datos. Ejecutar únicamente sobre registros de prueba y con los permisos requeridos."
           },
           "response": []
         }
@@ -180,10 +178,16 @@
           "name": "Creación de usuarios",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"username\": \"nicoDev\",\r\n  \"name\": \"nicoDev\",\r\n  \"password\": \"123456\",\r\n  \"role\": \"Admin\"\r\n}",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"name\": \"Usuario de prueba\",\n  \"password\": \"{{password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -191,17 +195,20 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5202/api/Users",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Users",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Users"
               ]
-            }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Registrar una cuenta nueva de prueba. El servidor asigna el rol User; no se envía role."
           },
           "response": []
         },
@@ -209,10 +216,16 @@
           "name": "Acceso de usuario",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"username\": \"nicoDev\",\r\n  \"password\": \"123456\"\r\n}",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -220,20 +233,46 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5202/api/Users/Login",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Users/Login",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Users",
                 "Login"
               ]
-            }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Iniciar sesión con las variables username y password. El script guarda el JWT devuelto en token para las siguientes solicitudes protegidas."
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Login devuelve un token JWT\", function () {",
+                  "        pm.expect(data.token).to.be.a(\"string\").and.not.empty;",
+                  "    });",
+                  "    if (typeof data.token === \"string\" && data.token.length > 0) {",
+                  "        pm.collectionVariables.set(\"token\", data.token);",
+                  "    } else {",
+                  "        pm.collectionVariables.set(\"token\", \"\");",
+                  "    }",
+                  "} else {",
+                  "    pm.collectionVariables.set(\"token\", \"\");",
+                  "}"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Listado de usuarios",
@@ -243,31 +282,21 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_03nr}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
             },
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "http://localhost:5202/api/Users",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Users",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Users"
               ]
             }
@@ -282,33 +311,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_0xrh}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
             },
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "http://localhost:5202/api/Users/1003",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Users/{{userId}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Users",
-                "1003"
+                "{{userId}}"
               ]
             }
           },
@@ -324,24 +343,14 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "http://localhost:5202/api/Products",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Products",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Products"
               ]
             }
@@ -353,26 +362,16 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "http://localhost:5202/api/Products/1",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Products/{{productId}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Products",
-                "1"
+                "{{productId}}"
               ]
             }
           },
@@ -386,16 +385,22 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_0iyr}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
             },
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"name\": \"string\",\r\n  \"description\": \"string\",\r\n  \"price\": 40,\r\n  \"imgUrl\": \"string\",\r\n  \"sku\": \"string\",\r\n  \"stock\": 5,\r\n  \"updateDate\": \"2026-11-12T18:00:33.278Z\",\r\n  \"categoryId\": 1003\r\n}",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"price\": 40,\n  \"imgUrl\": \"string\",\n  \"sku\": \"string\",\n  \"stock\": 5,\n  \"updateDate\": \"2026-11-12T18:00:33.278Z\",\n  \"categoryId\": {{categoryId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -403,14 +408,13 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5202/api/Products",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Products",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Products"
               ]
             }
@@ -425,16 +429,22 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_0iyr}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
             },
             "method": "PUT",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"name\": \"El señor de los anillos\",\r\n  \"description\": \"Libro de fantasía\",\r\n  \"price\": 75,\r\n  \"imgUrl\": \"string\",\r\n  \"sku\": \"string\",\r\n  \"stock\": 5,\r\n  \"updateDate\": \"2026-11-12T18:11:23.274Z\",\r\n  \"categoryId\": 1003\r\n}",
+              "raw": "{\n  \"name\": \"El señor de los anillos\",\n  \"description\": \"Libro de fantasía\",\n  \"price\": 75,\n  \"imgUrl\": \"string\",\n  \"sku\": \"string\",\n  \"stock\": 5,\n  \"updateDate\": \"2026-11-12T18:11:23.274Z\",\n  \"categoryId\": {{categoryId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -442,18 +452,18 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5202/api/Products/1",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Products/{{targetProductId}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Products",
-                "1"
+                "{{targetProductId}}"
               ]
-            }
+            },
+            "description": "Operación que modifica datos. Ejecutar únicamente sobre registros de prueba y con los permisos requeridos."
           },
           "response": []
         },
@@ -465,35 +475,26 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_0iyr}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
             },
             "method": "DELETE",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "http://localhost:5202/api/Products/6",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Products/{{targetProductId}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Products",
-                "6"
+                "{{targetProductId}}"
               ]
-            }
+            },
+            "description": "Operación que modifica datos. Ejecutar únicamente sobre registros de prueba y con los permisos requeridos."
           },
           "response": []
         },
@@ -505,34 +506,24 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_0iyr}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
             },
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "http://localhost:5202/api/Products/searchProductByCategory/1003",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Products/searchProductByCategory/{{categoryId}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Products",
                 "searchProductByCategory",
-                "1003"
+                "{{categoryId}}"
               ]
             }
           },
@@ -546,34 +537,24 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_0iyr}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
             },
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "http://localhost:5202/api/Products/searchProductByNameDescription/libro",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Products/searchProductByNameDescription/{{searchTerm}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Products",
                 "searchProductByNameDescription",
-                "libro"
+                "{{searchTerm}}"
               ]
             }
           },
@@ -587,7 +568,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_0iyr}}",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -595,20 +576,20 @@
             "method": "PATCH",
             "header": [],
             "url": {
-              "raw": "http://localhost:5202/api/Products/buyProduct/Mistborn/2",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/v1/Products/buyProduct/{{purchaseProductName}}/{{purchaseQuantity}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "5202",
               "path": [
                 "api",
+                "v1",
                 "Products",
                 "buyProduct",
-                "Mistborn",
-                "2"
+                "{{purchaseProductName}}",
+                "{{purchaseQuantity}}"
               ]
-            }
+            },
+            "description": "Operación que modifica datos. Ejecutar únicamente sobre registros de prueba y con los permisos requeridos."
           },
           "response": []
         }
@@ -617,32 +598,76 @@
   ],
   "variable": [
     {
-      "key": "json_web_token_14fx",
-      "secret": true
+      "key": "baseUrl",
+      "value": "http://localhost:5202",
+      "type": "string",
+      "description": "URL base de la API, sin barra final."
     },
     {
-      "key": "json_web_token_0uw0",
-      "secret": true
+      "key": "username",
+      "value": "",
+      "type": "string",
+      "description": "Usuario de prueba; configurar solo localmente."
     },
     {
-      "key": "json_web_token_0zpp",
-      "secret": true
+      "key": "password",
+      "value": "",
+      "type": "string",
+      "description": "Contraseña; configurar solo localmente."
     },
     {
-      "key": "json_web_token_11l5",
-      "secret": true
+      "key": "token",
+      "value": "",
+      "type": "string",
+      "description": "JWT obtenido mediante Acceso de usuario. No compartir."
     },
     {
-      "key": "json_web_token_0xrh",
-      "secret": true
+      "key": "categoryId",
+      "value": "",
+      "type": "string",
+      "description": "ID numérico de una categoría existente; también se usa en el cuerpo del producto."
     },
     {
-      "key": "json_web_token_03nr",
-      "secret": true
+      "key": "productId",
+      "value": "",
+      "type": "string",
+      "description": "ID numérico de un producto existente para consultas."
     },
     {
-      "key": "json_web_token_0iyr",
-      "secret": true
+      "key": "userId",
+      "value": "",
+      "type": "string",
+      "description": "ID del usuario existente (cadena de Identity)."
+    },
+    {
+      "key": "targetCategoryId",
+      "value": "",
+      "type": "string",
+      "description": "ID de una categoría de prueba para modificar o eliminar."
+    },
+    {
+      "key": "targetProductId",
+      "value": "",
+      "type": "string",
+      "description": "ID de un producto de prueba para modificar o eliminar."
+    },
+    {
+      "key": "searchTerm",
+      "value": "libro",
+      "type": "string",
+      "description": "Nombre o descripción para buscar productos."
+    },
+    {
+      "key": "purchaseProductName",
+      "value": "Mistborn",
+      "type": "string",
+      "description": "Nombre de un producto de prueba para la compra; ajustar según el catálogo."
+    },
+    {
+      "key": "purchaseQuantity",
+      "value": "2",
+      "type": "string",
+      "description": "Cantidad de unidades a comprar."
     }
   ]
 }

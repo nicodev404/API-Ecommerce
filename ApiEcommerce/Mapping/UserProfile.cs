@@ -12,7 +12,11 @@ public class UserRegister : IRegister
         config.NewConfig<User, CreateUserDto>().TwoWays();
         config.NewConfig<User, UserLoginDto>().TwoWays();
         config.NewConfig<User, UserLoginResponseDto>().TwoWays();
-        config.NewConfig<ApplicationUser, UserDataDto>().TwoWays();
-        config.NewConfig<ApplicationUser, UserDto>().TwoWays();
+        config.NewConfig<ApplicationUser, UserDataDto>()
+        .Map(dest => dest.Username, src => src.UserName)
+        .TwoWays();
+        config.NewConfig<ApplicationUser, UserDto>()
+        .Map(dest => dest.Username, src => src.UserName)
+        .TwoWays();
     }
 }
